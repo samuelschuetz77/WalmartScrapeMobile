@@ -1,13 +1,16 @@
-# Mobile-First Cross-Posting API
+# Walmart Mobile Scraper (Flask + Scrapy)
 
-A high-performance backend designed to extract data from Walmart's mobile API endpoints and convert it into a standardized schema for cross-platform publishing.
+Lightweight backend that triggers a Scrapy spider which posts directly to Walmart's mobile GraphQL endpoint and returns parsed JSON results.
 
 ## Getting Started
 
 1. Ensure Docker is installed.
-2. Run `docker-compose up --build`
-3. Open `http://localhost:8000/docs` in your browser.
+2. Run `docker compose up --build`.
+3. Open `http://localhost:5000`.
+4. Call `POST /api/scrape` with JSON:
+   `{"query":"wireless earbuds"}`
 
-You can interact with and test the scraper directly through the Swagger UI provided by FastAPI.
+## Notes
 
-To make `walmart_client.py` functional with real data, you will need to capture exactly what the Walmart mobile app is sending to their servers.
+- The spider uses mobile-style headers and a baseline GraphQL payload.
+- Live schema/fields can change; update `walmart_scraper/walmart_scraper/spiders/walmart.py` as needed.
